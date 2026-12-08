@@ -1,0 +1,794 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRONCORE | Fitness Center</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #111;
+    border-bottom: 1px solid #333;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #aaa;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #999;
+}
+
+.hero {
+    min-height: 360px;
+    padding: 100px 7%;
+    background: linear-gradient(90deg, #000, #252525);
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #bbb;
+    max-width: 550px;
+    line-height: 1.7;
+}
+
+.hero button, .main-btn {
+    margin-top: 25px;
+    padding: 14px 28px;
+    background: white;
+    color: black;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hero button:hover, .main-btn:hover {
+    background: #aaa;
+}
+
+section {
+    padding: 65px 7%;
+}
+
+.section-title {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #999;
+    margin-bottom: 30px;
+}
+
+/* MUSCLE SELECTION */
+
+.muscle-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.body-map {
+    background: #151515;
+    padding: 25px;
+    border: 1px solid #333;
+    border-radius: 12px;
+}
+
+.body-map h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.muscle-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.muscle-buttons button {
+    background: #222;
+    color: white;
+    border: 1px solid #444;
+    padding: 18px 10px;
+    cursor: pointer;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.muscle-buttons button:hover,
+.muscle-buttons button.active {
+    background: white;
+    color: black;
+}
+
+.anatomy {
+    text-align: center;
+    padding: 20px;
+    background: #151515;
+    border: 1px solid #333;
+    border-radius: 12px;
+}
+
+.anatomy img {
+    width: 100%;
+    max-width: 310px;
+    height: 350px;
+    object-fit: contain;
+    filter: grayscale(100%);
+}
+
+.anatomy p {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* EXERCISES */
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.filter-buttons button {
+    padding: 11px 20px;
+    background: #222;
+    color: white;
+    border: 1px solid #555;
+    cursor: pointer;
+    border-radius: 20px;
+}
+
+.filter-buttons button.active,
+.filter-buttons button:hover {
+    background: white;
+    color: black;
+}
+
+.exercise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.exercise-card {
+    background: #171717;
+    border: 1px solid #333;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.exercise-card:hover {
+    transform: translateY(-5px);
+    border-color: white;
+}
+
+.exercise-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+.exercise-info {
+    padding: 18px;
+}
+
+.exercise-info h3 {
+    margin-bottom: 10px;
+}
+
+.exercise-info p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.exercise-info a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 16px;
+    background: white;
+    color: black;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+/* SCHEDULE */
+
+.schedule {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+}
+
+.day {
+    padding: 25px 15px;
+    background: #171717;
+    border: 1px solid #444;
+    text-align: center;
+    border-radius: 9px;
+}
+
+.day h3 {
+    margin-bottom: 15px;
+}
+
+.day p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    background: #111;
+    padding: 30px;
+    text-align: center;
+    color: #888;
+    border-top: 1px solid #333;
+}
+
+@media(max-width: 750px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 12px;
+    }
+
+    .muscle-layout {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 45px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">IRON<span>CORE.</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#muscles">Muscles</a>
+        <a href="#exercises">Exercises</a>
+        <a href="#schedule">Schedule</a>
+    </nav>
+</header>
+
+<!-- HOMEPAGE -->
+
+<div class="hero" id="home">
+    <h1>BUILD YOUR<br>BEST VERSION.</h1>
+
+    <p>
+        Train smarter, build strength and achieve
+        your fitness goals. Explore exercises for
+        every muscle group with or without equipment.
+    </p>
+
+    <button onclick="document.getElementById('muscles').scrollIntoView({behavior:'smooth'})">
+        EXPLORE WORKOUTS
+    </button>
+</div>
+
+<!-- MUSCLE SELECTION -->
+
+<section id="muscles">
+
+    <h2 class="section-title">SELECT YOUR MUSCLE</h2>
+
+    <p class="subtitle">
+        Choose a muscle group to discover its exercises.
+    </p>
+
+    <div class="muscle-layout">
+
+        <div class="anatomy">
+            <h3>HUMAN MUSCLE GROUPS</h3>
+
+            <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Muscles_anterior_labeled.png/512px-Muscles_anterior_labeled.png"
+            alt="Human muscle anatomy">
+
+            <p>
+                Select a muscle group from the list.
+                An interactive anatomical illustration
+                can be added in a future version.
+            </p>
+        </div>
+
+        <div class="body-map">
+
+            <h3>CHOOSE MUSCLE GROUP</h3>
+
+            <div class="muscle-buttons">
+
+                <button onclick="selectMuscle('Chest',this)">Chest</button>
+
+                <button onclick="selectMuscle('Back',this)">Back</button>
+
+                <button onclick="selectMuscle('Biceps',this)">Biceps</button>
+
+                <button onclick="selectMuscle('Triceps',this)">Triceps</button>
+
+                <button onclick="selectMuscle('Shoulders',this)">Shoulders</button>
+
+                <button onclick="selectMuscle('Abs',this)">Abs</button>
+
+                <button onclick="selectMuscle('Legs',this)">Legs</button>
+
+                <button onclick="selectMuscle('Calves',this)">Calves</button>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- EXERCISE LIBRARY -->
+
+<section id="exercises">
+
+    <h2 class="section-title">EXERCISE LIBRARY</h2>
+
+    <p class="subtitle" id="selected-title">
+        Select a muscle group to see exercises.
+    </p>
+
+    <div class="filter-buttons">
+
+        <button class="active" onclick="filterExercises('All',this)">
+            All Exercises
+        </button>
+
+        <button onclick="filterExercises('Equipment',this)">
+            With Equipment
+        </button>
+
+        <button onclick="filterExercises('Bodyweight',this)">
+            Without Equipment
+        </button>
+
+    </div>
+
+    <div class="exercise-grid" id="exercise-container">
+
+        <!-- Exercises are displayed here using JavaScript -->
+
+    </div>
+
+</section>
+
+<!-- WEEKLY SCHEDULE -->
+
+<section id="schedule">
+
+    <h2 class="section-title">WEEKLY WORKOUT SCHEDULE</h2>
+
+    <p class="subtitle">
+        Follow your weekly training routine.
+    </p>
+
+    <div class="schedule">
+
+        <div class="day">
+            <h3>MONDAY</h3>
+            <p>Chest<br>Triceps<br>45-60 Minutes</p>
+        </div>
+
+        <div class="day">
+            <h3>TUESDAY</h3>
+            <p>Back<br>Biceps<br>45-60 Minutes</p>
+        </div>
+
+        <div class="day">
+            <h3>WEDNESDAY</h3>
+            <p>Shoulders<br>Abs<br>45 Minutes</p>
+        </div>
+
+        <div class="day">
+            <h3>THURSDAY</h3>
+            <p>Legs<br>Calves<br>45-60 Minutes</p>
+        </div>
+
+        <div class="day">
+            <h3>FRIDAY</h3>
+            <p>Chest<br>Back<br>45 Minutes</p>
+        </div>
+
+        <div class="day">
+            <h3>SATURDAY</h3>
+            <p>Full Body<br>Cardio<br>40 Minutes</p>
+        </div>
+
+        <div class="day">
+            <h3>SUNDAY</h3>
+            <p>Rest Day<br>Recovery<br>Stretching</p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <h3>IRONCORE FITNESS CENTER</h3>
+    <p>Train Hard. Stay Strong. Be Consistent.</p>
+    <p>© 2026 IronCore Fitness. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// EXERCISE DATABASE
+
+const exercises = {
+
+    Chest: [
+        {
+            name: "Bench Press",
+            type: "Equipment",
+            description: "Develop chest strength using a barbell.",
+            image: "https://images.unsplash.com/photo-1534368270820-9de3d8053204?w=600",
+            video: "bench+press+exercise+tutorial"
+        },
+        {
+            name: "Dumbbell Fly",
+            type: "Equipment",
+            description: "Targets the chest using dumbbells.",
+            image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600",
+            video: "dumbbell+chest+fly+tutorial"
+        },
+        {
+            name: "Push Ups",
+            type: "Bodyweight",
+            description: "Build chest strength using your bodyweight.",
+            image: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=600",
+            video: "proper+push+up+exercise+tutorial"
+        }
+    ],
+
+    Back: [
+        {
+            name: "Lat Pulldown",
+            type: "Equipment",
+            description: "Develop your upper back and lats.",
+            image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600",
+            video: "lat+pulldown+exercise+tutorial"
+        },
+        {
+            name: "Seated Cable Row",
+            type: "Equipment",
+            description: "Strengthen the middle back.",
+            image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600",
+            video: "seated+cable+row+tutorial"
+        },
+        {
+            name: "Superman Exercise",
+            type: "Bodyweight",
+            description: "Strengthen your lower back.",
+            image: "https://images.unsplash.com/photo-1599058917212-d750089bc07a?w=600",
+            video: "superman+exercise+tutorial"
+        }
+    ],
+
+    Biceps: [
+        {
+            name: "Dumbbell Curl",
+            type: "Equipment",
+            description: "Build stronger biceps using dumbbells.",
+            image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600",
+            video: "dumbbell+bicep+curl+tutorial"
+        },
+        {
+            name: "Barbell Curl",
+            type: "Equipment",
+            description: "Develop overall biceps strength.",
+            image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600",
+            video: "barbell+bicep+curl+tutorial"
+        },
+        {
+            name: "Chin Ups",
+            type: "Bodyweight",
+            description: "Train your biceps using a pull-up bar.",
+            image: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=600",
+            video: "chin+up+exercise+tutorial"
+        }
+    ],
+
+    Triceps: [
+        {
+            name: "Cable Pushdown",
+            type: "Equipment",
+            description: "Target your triceps with a cable machine.",
+            image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600",
+            video: "tricep+cable+pushdown+tutorial"
+        },
+        {
+            name: "Overhead Extension",
+            type: "Equipment",
+            description: "Train the long head of the triceps.",
+            image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600",
+            video: "overhead+tricep+extension+tutorial"
+        },
+        {
+            name: "Diamond Push Ups",
+            type: "Bodyweight",
+            description: "Bodyweight exercise for triceps.",
+            image: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=600",
+            video: "diamond+push+up+tutorial"
+        }
+    ],
+
+    Shoulders: [
+        {
+            name: "Shoulder Press",
+            type: "Equipment",
+            description: "Build strong shoulder muscles.",
+            image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600",
+            video: "dumbbell+shoulder+press+tutorial"
+        },
+        {
+            name: "Lateral Raises",
+            type: "Equipment",
+            description: "Develop your side deltoids.",
+            image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600",
+            video: "dumbbell+lateral+raise+tutorial"
+        },
+        {
+            name: "Pike Push Ups",
+            type: "Bodyweight",
+            description: "Strengthen shoulders without weights.",
+            image: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=600",
+            video: "pike+push+up+tutorial"
+        }
+    ],
+
+    Abs: [
+        {
+            name: "Cable Crunch",
+            type: "Equipment",
+            description: "Train your abdominal muscles.",
+            image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600",
+            video: "cable+crunch+exercise+tutorial"
+        },
+        {
+            name: "Hanging Leg Raise",
+            type: "Equipment",
+            description: "Train abs using a pull-up bar.",
+            image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600",
+            video: "hanging+leg+raise+tutorial"
+        },
+        {
+            name: "Plank",
+            type: "Bodyweight",
+            description: "Build core stability and strength.",
+            image: "https://images.unsplash.com/photo-1599058917212-d750089bc07a?w=600",
+            video: "plank+exercise+proper+form"
+        },
+        {
+            name: "Crunches",
+            type: "Bodyweight",
+            description: "A basic abdominal exercise.",
+            image: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=600",
+            video: "crunches+exercise+tutorial"
+        }
+    ],
+
+    Legs: [
+        {
+            name: "Barbell Squat",
+            type: "Equipment",
+            description: "Develop quadriceps and glutes.",
+            image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600",
+            video: "barbell+squat+exercise+tutorial"
+        },
+        {
+            name: "Leg Press",
+            type: "Equipment",
+            description: "Train your legs using a leg press machine.",
+            image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600",
+            video: "leg+press+exercise+tutorial"
+        },
+        {
+            name: "Bodyweight Squats",
+            type: "Bodyweight",
+            description: "Strengthen legs without equipment.",
+            image: "https://images.unsplash.com/photo-1599058917212-d750089bc07a?w=600",
+            video: "bodyweight+squat+tutorial"
+        },
+        {
+            name: "Lunges",
+            type: "Bodyweight",
+            description: "Improve leg strength and balance.",
+            image: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=600",
+            video: "bodyweight+lunges+tutorial"
+        }
+    ],
+
+    Calves: [
+        {
+            name: "Standing Calf Raise",
+            type: "Equipment",
+            description: "Develop calf muscles using a machine.",
+            image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600",
+            video: "standing+calf+raise+machine+tutorial"
+        },
+        {
+            name: "Seated Calf Raise",
+            type: "Equipment",
+            description: "Target the soleus muscle.",
+            image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600",
+            video: "seated+calf+raise+tutorial"
+        },
+        {
+            name: "Bodyweight Calf Raise",
+            type: "Bodyweight",
+            description: "Train calves without equipment.",
+            image: "https://images.unsplash.com/photo-1599058917212-d750089bc07a?w=600",
+            video: "bodyweight+calf+raise+tutorial"
+        }
+    ]
+};
+
+
+// CURRENT FILTER SETTINGS
+
+let currentMuscle = "";
+let currentFilter = "All";
+
+
+// DISPLAY EXERCISES
+
+function displayExercises() {
+
+    const container =
+        document.getElementById("exercise-container");
+
+    container.innerHTML = "";
+
+    if (!currentMuscle) {
+        container.innerHTML =
+            "<p>Select a muscle group first.</p>";
+        return;
+    }
+
+    const list = exercises[currentMuscle].filter(item =>
+        currentFilter === "All" ||
+        item.type === currentFilter
+    );
+
+    if (list.length === 0) {
+        container.innerHTML =
+            "<p>No exercises found.</p>";
+        return;
+    }
+
+    list.forEach(exercise => {
+
+        const card = document.createElement("div");
+        card.className = "exercise-card";
+
+        card.innerHTML = `
+            <img src="${exercise.image}"
+                 alt="${exercise.name}">
+
+            <div class="exercise-info">
+
+                <h3>${exercise.name}</h3>
+
+                <p>${exercise.description}</p>
+
+                <p>Type: ${exercise.type}</p>
+
+                <a href="https://www.youtube.com/results?search_query=${exercise.video}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                   WATCH VIDEO
+                </a>
+
+            </div>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+
+// SELECT MUSCLE
+
+function selectMuscle(muscle, button) {
+
+    currentMuscle = muscle;
+    currentFilter = "All";
+
+    document.querySelectorAll(".muscle-buttons button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    document.getElementById("selected-title").innerText =
+        muscle + " Exercises";
+
+    document.querySelectorAll(".filter-buttons button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    document.querySelector(".filter-buttons button")
+        .classList.add("active");
+
+    displayExercises();
+
+}
+
+
+// FILTER EXERCISES
+
+function filterExercises(type, button) {
+
+    currentFilter = type;
+
+    document.querySelectorAll(".filter-buttons button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    displayExercises();
+
+}
+
+</script>
+
+</body>
+</html>
